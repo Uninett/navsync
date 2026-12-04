@@ -1,9 +1,12 @@
-name: CI
+name: Run tests
 
 on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -13,15 +16,23 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # setuptools_scm derives the version from tags
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          cache-dependency-glob: |
+            pyproject.toml
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
-      - name: Install package with test dependencies
-        run: pip install --editable ".[test]"
-      - name: Run tests
-        run: pytest tests
+
+      - name: "Install test runner dependencies"
+        run: |
+          set -xe
+          uv pip install --system tox tox-uv tox-gh-actions coverage
+
+      - name: Test
+        run: tox -e py
