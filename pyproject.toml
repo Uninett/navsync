@@ -32,10 +32,20 @@ navsync = "navsync.cli:main"
 
 [dependency-groups]
 test = [
+    "coverage",
     "pytest",
+    "pytest-cov",
+    "tox",
+    "tox-uv",
+]
+maintenance = [
+    "build",
+    "twine",
 ]
 dev = [
     "ruff==0.17.6",
+    "pre-commit",
+    {include-group = "maintenance"},
     {include-group = "test"},
 ]
 
