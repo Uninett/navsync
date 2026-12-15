@@ -34,9 +34,14 @@ navsync = "navsync.cli:main"
 test = [
     "pytest",
 ]
+maintenance = [
+    "build",
+    "twine",
+]
 dev = [
     "ruff==0.17.6",
     "pre-commit",
+    {include-group = "maintenance"},
     {include-group = "test"},
 ]
 
