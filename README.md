@@ -160,3 +160,6 @@ pre-commit install
 ## License
 
 Apache-2.0
+
+Copyright 2025-2026 Sikt - Norwegian Agency for Shared Services in Education and
+Research
