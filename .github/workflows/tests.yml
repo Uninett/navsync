@@ -17,11 +17,20 @@ jobs:
         with:
           # setuptools_scm derives the version from tags
           fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          cache-dependency-glob: |
+            pyproject.toml
+
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
-      - name: Install package with test dependencies
-        run: pip install -e . --group test
+
+      - name: "Install test runner dependencies"
+        run: |
+          set -xe
+          uv pip install --system tox tox-uv tox-gh-actions coverage
+
       - name: Run tests
         run: pytest tests
