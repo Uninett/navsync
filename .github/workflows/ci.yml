@@ -22,6 +22,6 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install package with test dependencies
-        run: pip install --editable ".[test]"
+        run: pip install -e . --group test
       - name: Run tests
         run: pytest tests

@@ -12,18 +12,18 @@ interfaces, IP addresses and prefixes in Netbox.
 
 ## Installation
 
-It is recommended to install into a Python virtual environment:
+To install navsync, its dependencies and development dependencies run:
 
 ```shell
-python3 -m venv .venv
+uv sync
 source .venv/bin/activate
-pip install .
 ```
 
-To also install development dependencies (required for running tests):
+To only install navsync and its runtime dependencies run:
 
 ```shell
-pip install ".[dev]"
+uv sync --no-dev
+source .venv/bin/activate
 ```
 
 ## Configuration

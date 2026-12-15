@@ -9,6 +9,7 @@ venv/
 reports/
 build/
 dist/
+uv.lock
 
 # Generated files
 src/navsync/version.py
