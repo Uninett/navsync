@@ -149,12 +149,14 @@ pytest tests/test_location_hierarchy_parser.py::TestSimpleHierarchy::test_root_n
 
 ## Development
 
-This repository uses [pre-commit](https://pre-commit.com/) for linting and
-formatting:
+This repository uses [ruff](https://docs.astral.sh/ruff/) as a Python source code
+formatter and linter.
 
-```shell
-pip install pre-commit
-pre-commit install
+A pre-commit hook will format new code automatically before committing.
+To enable this pre-commit hook, run
+
+```console
+$ pre-commit install
 ```
 
 ## License

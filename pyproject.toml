@@ -36,6 +36,7 @@ test = [
 ]
 dev = [
     "ruff==0.17.6",
+    "pre-commit",
     {include-group = "test"},
 ]
 
