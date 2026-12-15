@@ -32,7 +32,9 @@ navsync = "navsync.cli:main"
 
 [dependency-groups]
 test = [
+    "coverage",
     "pytest",
+    "pytest-cov",
 ]
 maintenance = [
     "build",
@@ -66,3 +68,14 @@ line-length = 88
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
 fixable = ["I"]
+
+[tool.coverage.report]
+# Regexes for lines to exclude from consideration
+exclude_also = [
+    # Don't need coverage for ellipsis used for type annotations
+    "\\.\\.\\.",
+    # Don't complain about lines excluded unless type checking
+    "if TYPE_CHECKING:",
+    # We don't need tests to cover unimplementedness
+    "raise NotImplementedError",
+]
