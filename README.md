@@ -135,16 +135,19 @@ Useful flags:
 
 ## Running tests
 
-```shell
-pytest
+If you have installed `tox`, the following command will test navsync code
+against several Python versions and automatically compute code coverage.
+
+```console
+$ tox
 ```
 
 Run a specific test file, class or test:
 
 ```shell
-pytest tests/test_location_hierarchy_parser.py
-pytest tests/test_location_hierarchy_parser.py::TestSimpleHierarchy
-pytest tests/test_location_hierarchy_parser.py::TestSimpleHierarchy::test_root_nav_location_should_become_a_site
+tox -- tests/test_location_hierarchy_parser.py
+tox -- tests/test_location_hierarchy_parser.py::TestSimpleHierarchy
+tox -- tests/test_location_hierarchy_parser.py::TestSimpleHierarchy::test_root_nav_location_should_become_a_site
 ```
 
 ## Development

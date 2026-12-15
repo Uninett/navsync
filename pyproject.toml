@@ -43,6 +43,8 @@ maintenance = [
 dev = [
     "ruff==0.17.6",
     "pre-commit",
+    "tox",
+    "tox-uv",
     {include-group = "maintenance"},
     {include-group = "test"},
 ]
