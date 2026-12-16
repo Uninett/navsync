@@ -26,12 +26,24 @@ dependencies = [
 ]
 dynamic = ["version"]
 
-[project.optional-dependencies]
-dev = ["pytest", "ruff==0.17.6"]
-test = ["pytest"]
 
 [project.scripts]
 navsync = "navsync.cli:main"
+
+[dependency-groups]
+test = [
+    "pytest",
+]
+maintenance = [
+    "build",
+    "twine",
+]
+dev = [
+    "ruff==0.17.6",
+    "pre-commit",
+    {include-group = "maintenance"},
+    {include-group = "test"},
+]
 
 [tool.setuptools]
 include-package-data = true
